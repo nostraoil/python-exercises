@@ -4,10 +4,10 @@ import time
 RETRYABLE = {429, 500, 503}
 
 
-def get_with_retry(url, max_attempts=4):
+def get_with_retry(url, max_attempts=4, timeout=10):
     delay = 1
     for attempt in range(max_attempts):
-        response = requests.get(url, timeout=10)
+        response = requests.get(url, timeout=timeout)
         if response.status_code not in RETRYABLE:
             response.raise_for_status()
             return response
@@ -19,7 +19,7 @@ def get_with_retry(url, max_attempts=4):
     raise RuntimeError(f"Gave up after {max_attempts} attempts, last status {response.status_code}")
 
 def main():
-    result = get_with_retry("https://httpbin.org/status/503")
+    result = get_with_retry("https://httpbin.org/delay/5", timeout=2)
     print("Result:", result)
 
 
