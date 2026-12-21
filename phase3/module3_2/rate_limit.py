@@ -7,7 +7,7 @@ def get_rate_limit(token=None):
     if token:
         headers["Authorization"] = f"Bearer {token}" # if token is provided, add it to the header. This is used to authenticate the request.
 
-    response = requests.get("https://api.github.com/rate_limit", headers=headers)
+    response = requests.get("https://api.github.com/rate_limit", headers=headers, timeout=10)
     response.raise_for_status()
     return response.headers["x-RateLimit-Limit"]
 

@@ -11,7 +11,7 @@ def get_all_repos(org, token=None):
     repos = []
 
     while url:
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=10)
         response.raise_for_status()
         repos.extend(response.json())
 
