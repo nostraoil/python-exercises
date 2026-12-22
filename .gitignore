@@ -31,3 +31,6 @@ Thumbs.db
 
 # Jupyter (in case you ever use notebooks)
 .ipynb_checkpoints/
+
+# Cached API responses (rebuilt by scripts)
+cache/
