@@ -4,11 +4,11 @@ import time
 RETRYABLE = {429, 500, 503}
 
 
-def get_with_retry(url, max_attempts=4, timeout=10):
+def get_with_retry(url, max_attempts=4, timeout=10, params=None):
     delay = 1
     for attempt in range(max_attempts):
         try:
-            response = requests.get(url, timeout=timeout)
+            response = requests.get(url, timeout=timeout, params=params)
             if response.status_code not in RETRYABLE:
                 response.raise_for_status()
                 return response
