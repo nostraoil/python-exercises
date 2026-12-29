@@ -26,6 +26,6 @@ def read_wells():
 @app.get("/wells/{well_name}")
 def read_well(well_name: str):
     for well in load_wells():
-        if well["well_name"] == well_name:
+        if well["well_name"].lower() == well_name.lower():
             return well
     raise HTTPException(status_code=404, detail=f"Well {well_name} not found")
