@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
 
@@ -21,3 +21,11 @@ def read_health():
 @app.get("/wells")
 def read_wells():
     return load_wells()
+
+
+@app.get("/wells/{well_name}")
+def read_well(well_name: str):
+    for well in load_wells():
+        if well["well_name"] == well_name:
+            return well
+    raise HTTPException(status_code=404, detail=f"Well {well_name} not found")
