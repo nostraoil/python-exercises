@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from calculations import hydrostatic_pressure_psi
 
 app = FastAPI()
 
@@ -29,3 +30,13 @@ def read_well(well_name: str):
         if well["well_name"].lower() == well_name.lower():
             return well
     raise HTTPException(status_code=404, detail=f"Well {well_name} not found")
+
+@app.get("/wells/{well_name}/hydrostatic")
+def read_hydrostatic(well_name: str, mud_weight_ppg: float):
+    well = read_well(well_name)
+    return {
+        "well_name": well["well_name"],
+        "tvd_ft": well["tvd_ft"],
+        "mud_weight_ppg": mud_weight_ppg,
+        "hydrostatic_psi": hydrostatic_pressure_psi(well["tvd_ft"], mud_weight_ppg),
+    }
